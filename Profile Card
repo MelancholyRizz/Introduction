@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Caelum / Melancholy | Video Card</title>
+
+<!-- Font: elegant italic -->
+<link href="https://fonts.googleapis.com/css2?family=Merriweather:ital,wght@1,700;1,400&display=swap" rel="stylesheet">
+
+<!-- Font Awesome for small icons (optional) -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+<style>
+  :root{
+    --card-w: 360px;
+    --card-h: 420px;
+    --gold: #f6d365;
+    --silver: #cfcfcf;
+    --accent: #7ee0ff;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    background:#080808;
+    font-family: "Merriweather", serif;
+  }
+
+  /* Card */
+  .card {
+    width:var(--card-w);
+    height:var(--card-h);
+    border-radius:18px;
+    overflow:hidden;
+    position:relative;
+    box-shadow:0 20px 50px rgba(0,0,0,0.7), inset 0 1px 0 rgba(255,255,255,0.02);
+    border:1px solid rgba(255,255,255,0.03);
+    background:linear-gradient(180deg, rgba(0,0,0,0.5), rgba(5,5,5,0.6));
+  }
+
+  /* Vimeo background (iframe) - covers whole card */
+  .card .video-bg {
+    position:absolute;
+    inset:0;
+    z-index:0;
+    pointer-events:none;
+    overflow:hidden;
+  }
+  .card .video-bg iframe{
+    position:absolute;
+    width:177.7778vh;
+    height:100vh;
+    left:50%;
+    top:50%;
+    transform:translate(-50%,-50%);
+    filter:brightness(0.45) contrast(1.05) saturate(0.9);
+    opacity:0.95;
+  }
+
+  /* soft overlay to make text readable */
+  .card::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background: linear-gradient(180deg, rgba(3,3,6,0.15), rgba(2,2,4,0.5));
+    z-index:1;
+  }
+
+  /* Decorative mist/glitter particles */
+  .particles{
+    position:absolute;
+    inset:0;
+    z-index:2;
+    pointer-events:none;
+    background-image:
+      radial-gradient(ellipse at 10% 10%, rgba(255,255,255,0.06) 0 1px, transparent 1px),
+      radial-gradient(ellipse at 80% 30%, rgba(255,255,255,0.03) 0 1px, transparent 1px);
+    background-size: 120px 120px, 200px 200px;
+    mix-blend-mode:screen;
+  }
+
+  /* Content area */
+  .content{
+    position:relative;
+    z-index:3;
+    height:100%;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    padding:18px;
+    gap:8px;
+    text-align:center;
+  }
+
+  /* small Uchiha symbol */
+  .uchiha {
+    position:absolute;
+    top:12px;
+    left:12px;
+    width:42px;
+    height:42px;
+    z-index:4;
+    opacity:0.85;
+    filter: drop-shadow(0 0 6px rgba(255,255,255,0.08)) grayscale(0.2);
+    background: url('https://upload.wikimedia.org/wikipedia/commons/thumb/5/5a/Uchiha_Symbol.svg/2048px-Uchiha_Symbol.svg.png') center/contain no-repeat;
+    transform:rotate(-6deg);
+  }
+
+  /* Name in Japanese — italic, shimmering */
+  .name-ja {
+    margin-top:28px;
+    font-style:italic;
+    font-weight:700;
+    color:var(--silver);
+    font-size:34px;
+    line-height:1;
+    letter-spacing:1px;
+    position:relative;
+    z-index:4;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+    display:inline-block;
+  }
+
+  /* Shimmer / glitter animation */
+  .glitter {
+    background: linear-gradient(90deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.35) 10%, rgba(255,255,255,0.12) 20%, rgba(190,240,255,0.2) 40%, rgba(255,255,255,0.0) 60%);
+    -webkit-background-clip:text;
+    background-clip:text;
+    color: transparent;
+    animation: shimmer 3.5s linear infinite;
+  }
+  @keyframes shimmer {
+    0%{ background-position:-260px 0; }
+    100%{ background-position:260px 0; }
+  }
+
+  /* Subtitle badges */
+  .badges{
+    display:flex;
+    gap:8px;
+    flex-wrap:wrap;
+    justify-content:center;
+    margin-top:6px;
+    z-index:4;
+  }
+  .badge{
+    font-size:11px;
+    color: #d6d6d6;
+    background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    padding:6px 10px;
+    border-radius:999px;
+    border:1px solid rgba(255,255,255,0.03);
+    backdrop-filter: blur(4px);
+    box-shadow:0 6px 18px rgba(0,0,0,0.45);
+    font-weight:600;
+    letter-spacing:0.6px;
+  }
+
+  /* small description text */
+  .desc{
+    color:#bdbdbd;
+    font-size:12px;
+    margin-top:8px;
+    z-index:4;
+    max-width:86%;
+  }
+
+  /* contact / icons row */
+  .row {
+    margin-top:auto;
+    width:100%;
+    z-index:4;
+    display:flex;
+    gap:12px;
+    justify-content:center;
+    align-items:center;
+    padding-bottom:12px;
+  }
+  .icon{
+    width:40px;height:40px;border-radius:10px;
+    display:inline-flex;align-items:center;justify-content:center;
+    background:linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+    border:1px solid rgba(255,255,255,0.03);
+    color:#eee;font-size:16px;
+    transition:transform .22s ease, box-shadow .22s;
+  }
+  .icon:hover{ transform:translateY(-4px); box-shadow:0 8px 30px rgba(0,0,0,0.6); color:var(--gold) }
+
+  /* small responsive tweak */
+  @media (max-width:420px){
+    :root{ --card-w:320px; --card-h:420px }
+  }
+</style>
+</head>
+<body>
+
+<div class="card" role="region" aria-label="Melancholy video profile card">
+  <!-- Vimeo background -->
+  <div class="video-bg" aria-hidden="true">
+    <iframe
+      src="https://player.vimeo.com/video/1129838719?background=1&autoplay=1&muted=1&loop=1&byline=0&title=0"
+      frameborder="0"
+      allow="autoplay; fullscreen; picture-in-picture"
+      allowfullscreen
+      title="Background video"></iframe>
+  </div>
+
+  <!-- subtle particles -->
+  <div class="particles" aria-hidden="true"></div>
+
+  <!-- small Uchiha symbol -->
+  <div class="uchiha" aria-hidden="true"></div>
+
+  <!-- Foreground content -->
+  <div class="content">
+    <div class="name-ja glitter">メランコリー</div>
+    <div style="font-style:italic;font-weight:600;color:#e8e8e8;opacity:0.88;letter-spacing:0.6px;z-index:4">Melancholy</div>
+
+    <div class="badges">
+      <div class="badge">THE GOAT</div>
+      <div class="badge">PVP MASTER</div>
+      <div class="badge">BEDWARS PRO</div>
+    </div>
+
+    <div class="desc">Discord Server Developer • The No-Lifer</div>
+
+    <div class="row">
+      <a class="icon" href="#" aria-label="Twitter"><i class="fa-brands fa-twitter"></i></a>
+      <a class="icon" href="#" aria-label="Discord"><i class="fa-brands fa-discord"></i></a>
+      <a class="icon" href="#" aria-label="YouTube"><i class="fa-brands fa-youtube"></i></a>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>
